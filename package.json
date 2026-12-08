@@ -1,0 +1,27 @@
+
+{
+  "name": "futuro-academy",
+  "version": "1.0.0",
+  "description": "A learning and assignment management platform",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/dev-server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AlcidioConstantino/Futuro-Academy.git"
+  },
+  "keywords": [
+    "education",
+    "learning",
+    "assignment-management",
+    "javascript"
+  ],
+  "author": "Alcidio Massanganhe",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/AlcidioConstantino/Futuro-Academy/issues"
+  },
+  "homepage": "https://github.com/AlcidioConstantino/Futuro-Academy#readme"
+}

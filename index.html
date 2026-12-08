@@ -1,0 +1,351 @@
+﻿
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142B49">
+  <meta name="description" content="Futuro Academy helps learners organize assignments, track academic progress, and discover learning resources.">
+
+  <title>Futuro Academy | Learning Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Futuro Academy home">
+      <span class="brand-mark" aria-hidden="true">F</span>
+      <span>Futuro <strong>Academy</strong></span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Main navigation">
+      <a class="active" href="#home" aria-current="page">Dashboard</a>
+      <a href="#assignments">Assignments</a>
+      <a href="#resources">Resources</a>
+      <a href="#profile">Profile</a>
+    </nav>
+
+    <a class="profile-link" href="#profile" aria-label="Open profile">A</a>
+  </header>
+
+  <main class="page-shell">
+
+    <!-- DASHBOARD -->
+    <section id="home" class="dashboard-section" aria-labelledby="dashboard-title">
+      <div class="page-intro">
+        <p class="eyebrow">YOUR LEARNING JOURNEY</p>
+        <h1 id="dashboard-title">Welcome to Futuro Academy</h1>
+        <p class="intro-copy">
+          Stay organized, manage your assignments, and keep moving forward.
+        </p>
+      </div>
+
+      <section class="stats-grid" aria-label="Assignment overview">
+        <article class="stat-card">
+          <span class="stat-label">Total Assignments</span>
+          <strong class="stat-value" id="total-assignments">0</strong>
+          <span class="stat-description">All your tasks</span>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Pending</span>
+          <strong class="stat-value" id="pending-assignments">0</strong>
+          <span class="stat-description">Waiting to be started</span>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">In Progress</span>
+          <strong class="stat-value" id="progress-assignments">0</strong>
+          <span class="stat-description">Currently working on</span>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Completed</span>
+          <strong class="stat-value" id="completed-assignments">0</strong>
+          <span class="stat-description">Successfully finished</span>
+        </article>
+      </section>
+
+      <section class="dashboard-content" aria-labelledby="overview-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">STAY ON TRACK</p>
+            <h2 id="overview-title">Recent Assignments</h2>
+          </div>
+          <a class="text-link" href="#assignments">View all assignments</a>
+        </div>
+
+        <div id="recent-assignments" class="assignment-list">
+          <p class="empty-state" id="recent-empty">
+            No assignments yet. Add your first task to get started.
+          </p>
+        </div>
+      </section>
+
+      <section class="progress-panel" aria-labelledby="progress-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="progress-title">Your Learning Progress</h2>
+            <p>Track your assignment completion.</p>
+          </div>
+          <strong id="completion-percentage">0%</strong>
+        </div>
+
+        <div
+          class="progress-track"
+          id="completion-track"
+          role="progressbar"
+          aria-label="Assignment completion"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div class="progress-fill" id="completion-bar"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ASSIGNMENTS -->
+    <section id="assignments" class="app-section" aria-labelledby="assignments-title">
+      <div class="page-intro">
+        <p class="eyebrow">PLAN. WORK. ACHIEVE.</p>
+        <h1 id="assignments-title">Assignment Management</h1>
+        <p class="intro-copy">
+          Organize your academic tasks and take control of your learning.
+        </p>
+      </div>
+
+      <section class="form-panel" aria-labelledby="form-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="form-title">Add a New Assignment</h2>
+            <p>Create a task and keep track of your deadlines.</p>
+          </div>
+        </div>
+
+        <form id="assignment-form">
+          <input type="hidden" id="assignment-id" name="assignmentId">
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="assignment-title">Assignment Title</label>
+              <input
+                type="text"
+                id="assignment-title"
+                name="title"
+                placeholder="e.g. Final Project"
+                maxlength="100"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="assignment-course">Course or Subject</label>
+              <input
+                type="text"
+                id="assignment-course"
+                name="course"
+                placeholder="e.g. WDD330"
+                maxlength="80"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="assignment-due-date">Due Date</label>
+              <input
+                type="date"
+                id="assignment-due-date"
+                name="dueDate"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="assignment-priority">Priority</label>
+              <select id="assignment-priority" name="priority" required>
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="assignment-description">Description</label>
+              <textarea
+                id="assignment-description"
+                name="description"
+                rows="3"
+                maxlength="500"
+                placeholder="Add instructions or notes about this assignment..."
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="save-assignment">Add Assignment</button>
+            <button type="button" id="cancel-edit" hidden>Cancel</button>
+          </div>
+
+          <p id="assignment-form-status" class="search-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="tasks-panel" aria-labelledby="task-list-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="task-list-title">My Assignments</h2>
+            <p>Manage and monitor all your academic tasks.</p>
+          </div>
+        </div>
+
+        <div class="filter-controls">
+          <div class="form-group">
+            <label for="assignment-filter">Filter by Status</label>
+            <select id="assignment-filter">
+              <option value="all">All Assignments</option>
+              <option value="pending">Pending</option>
+              <option value="in-progress">In Progress</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="assignment-search">Search Assignments</label>
+            <input
+              type="search"
+              id="assignment-search"
+              placeholder="Search by title or course..."
+            >
+          </div>
+        </div>
+
+        <div id="assignment-list" class="assignment-list" aria-live="polite">
+          <p class="empty-state" id="assignment-empty">
+            You have no assignments yet. Create your first assignment above.
+          </p>
+        </div>
+      </section>
+    </section>
+
+    <!-- LEARNING RESOURCES -->
+    <section id="resources" class="app-section" aria-labelledby="resources-title">
+      <div class="page-intro">
+        <p class="eyebrow">YOUR STUDY TOOLKIT</p>
+        <h1 id="resources-title">Learning Resources</h1>
+        <p class="intro-copy">
+          Discover books and expand your English vocabulary.
+        </p>
+      </div>
+
+      <div class="resource-grid">
+
+        <!-- BOOK SEARCH -->
+        <section class="resource-panel book-panel" aria-labelledby="books-title">
+          <div class="panel-heading">
+            <span class="section-icon" aria-hidden="true">B</span>
+            <div>
+              <h2 id="books-title">Book Search</h2>
+              <p>Explore books through Open Library.</p>
+            </div>
+          </div>
+
+          <form class="search-form" id="book-search-form" role="search">
+            <label class="visually-hidden" for="book-search">Search books</label>
+            <input
+              id="book-search"
+              name="q"
+              type="search"
+              placeholder="Search books or authors..."
+              required
+              aria-controls="book-list"
+            >
+            <button type="submit">Search</button>
+          </form>
+
+          <p id="book-search-status" class="search-status" role="status" aria-live="polite">
+            Search for a book to explore learning resources.
+          </p>
+
+          <ul class="book-list" id="book-list" aria-label="Book search results">
+            <li class="empty-state" id="book-empty">
+              Your book search results will appear here.
+            </li>
+          </ul>
+        </section>
+
+        <!-- DICTIONARY -->
+        <section class="resource-panel dictionary-panel" aria-labelledby="dictionary-title">
+          <div class="panel-heading">
+            <span class="section-icon" aria-hidden="true">Aa</span>
+            <div>
+              <h2 id="dictionary-title">English Dictionary</h2>
+              <p>Discover meanings and improve your vocabulary.</p>
+            </div>
+          </div>
+
+          <form class="search-form" id="dictionary-search-form" role="search">
+            <label class="visually-hidden" for="dictionary-search">Search an English word</label>
+            <input
+              id="dictionary-search"
+              name="word"
+              type="search"
+              placeholder="Enter an English word..."
+              required
+              aria-controls="dictionary-results"
+            >
+            <button type="submit">Search</button>
+          </form>
+
+          <p id="dictionary-search-status" class="search-status" role="status" aria-live="polite">
+            Search for an English word to see its definition.
+          </p>
+
+          <div class="word-list" id="dictionary-results" aria-live="polite">
+            <p class="empty-state" id="dictionary-empty">
+              Your dictionary results will appear here.
+            </p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="profile" class="app-section" aria-labelledby="profile-title">
+      <div class="page-intro">
+        <p class="eyebrow">YOUR ACADEMIC SPACE</p>
+        <h1 id="profile-title">Learner Profile</h1>
+        <p class="intro-copy">
+          Your personal learning space at Futuro Academy.
+        </p>
+      </div>
+
+      <section class="destination-panel">
+        <div class="panel-heading">
+          <span class="section-icon" aria-hidden="true">A</span>
+          <div>
+            <h2>My Learning Profile</h2>
+            <p>Keep your learning goals in sight.</p>
+          </div>
+        </div>
+
+        <p>
+          Your assignment activity and learning progress will be displayed
+          in your dashboard.
+        </p>
+      </section>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Keep learning. Keep moving forward. &copy; 2026 Futuro Academy.</p>
+  </footer>
+</body>
+</html>
